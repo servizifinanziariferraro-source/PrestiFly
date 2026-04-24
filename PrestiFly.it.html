@@ -1,0 +1,407 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>PrestiFly | Eccellenza nel Credito</title>
+   <!-- Tailwind & AOS for animations -->
+   <script src="https://cdn.tailwindcss.com"></script>
+   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+   <!-- Google Fonts: Cormorant Garamond per un lusso classico e Montserrat per modernità -->
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  
+   <style>
+       :root {
+           --brand-green-dark: #06211a;
+           --brand-green-bright: #1a5d4a;
+           --gold-subtle: #d4af37;
+       }
+
+
+       body {
+           font-family: 'Montserrat', sans-serif;
+           background-color: #050505;
+           color: #ffffff;
+           scroll-behavior: smooth;
+           overflow-x: hidden;
+       }
+
+
+       h1, h2, h3, .font-luxury {
+           font-family: 'Cormorant Garamond', serif;
+           letter-spacing: 0.05em;
+       }
+
+
+       .hero-gradient {
+           background: radial-gradient(circle at top right, #1a5d4a 0%, #06211a 40%, #000000 100%);
+       }
+
+
+       /* Effetto vetro lussuoso */
+       .glass-luxury {
+           background: rgba(255, 255, 255, 0.03);
+           backdrop-filter: blur(15px);
+           border: 1px solid rgba(255, 255, 255, 0.1);
+           transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+       }
+
+
+       .glass-luxury:hover {
+           background: rgba(26, 93, 74, 0.1);
+           border-color: var(--brand-green-bright);
+           transform: translateY(-10px);
+           box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(26, 93, 74, 0.2);
+       }
+
+
+       /* Animazione testo gradiente */
+       .text-gradient-gold {
+           background: linear-gradient(to right, #ffffff, #d4af37, #ffffff);
+           -webkit-background-clip: text;
+           background-clip: text;
+           color: transparent;
+           background-size: 200% auto;
+           animation: shine 4s linear infinite;
+       }
+
+
+       @keyframes shine {
+           to { background-position: 200% center; }
+       }
+
+
+       .custom-cursor {
+           width: 20px;
+           height: 20px;
+           border: 1px solid var(--brand-green-bright);
+           border-radius: 50%;
+           position: fixed;
+           pointer-events: none;
+           z-index: 9999;
+           transition: transform 0.1s ease;
+       }
+
+
+       .nav-scrolled {
+           background: rgba(0, 0, 0, 0.95) !important;
+           padding-top: 1rem !important;
+           padding-bottom: 1rem !important;
+       }
+
+
+       /* Preloader */
+       #loader {
+           position: fixed;
+           inset: 0;
+           background: #000;
+           z-index: 100;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           transition: opacity 1s ease;
+       }
+   </style>
+</head>
+<body>
+
+
+   <!-- Preloader -->
+   <div id="loader">
+       <div class="text-3xl font-luxury tracking-[1em] animate-pulse">PRESTIFLY</div>
+   </div>
+
+
+   <!-- Navigation -->
+   <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-6 md:px-16 flex justify-between items-center">
+       <div class="flex items-center gap-2 group cursor-pointer">
+           <div class="relative">
+               <div class="absolute -inset-1 bg-green-500 rounded-full blur opacity-25 group-hover:opacity-75 transition duration-1000"></div>
+               <span class="relative text-3xl font-bold tracking-tighter text-white">
+                   <span class="text-[#2a8c6d]">P</span>restiFly
+               </span>
+           </div>
+       </div>
+      
+       <div class="hidden md:flex gap-10 text-[10px] uppercase tracking-[0.3em] font-semibold">
+           <a href="#home" class="hover:text-[#2a8c6d] transition-colors">Esordio</a>
+           <a href="#storia" class="hover:text-[#2a8c6d] transition-colors">Visione</a>
+           <a href="#innovazione" class="hover:text-[#2a8c6d] transition-colors">Tecnologia</a>
+           <a href="#contatti" class="hover:text-[#2a8c6d] transition-colors">Contatti</a>
+       </div>
+      
+       <a href="#contatti" class="hidden md:block border border-white/20 px-6 py-2 rounded-full text-[10px] uppercase tracking-widest hover:bg-white hover:text-black transition-all">Consulenza</a>
+   </nav>
+
+
+   <!-- Hero Section -->
+   <section id="home" class="relative h-screen flex items-center justify-center hero-gradient px-6">
+       <div class="text-center" data-aos="fade-up" data-aos-duration="1500">
+           <h4 class="text-xs uppercase tracking-[0.5em] mb-6 text-gray-400">The Future of Credit Mediation</h4>
+           <h1 class="text-6xl md:text-9xl mb-8 font-luxury leading-tight">
+               Il tuo futuro <br>
+               <span class="italic text-gradient-gold">prende quota</span>
+           </h1>
+           <div class="w-24 h-[1px] bg-[#2a8c6d] mx-auto mb-10"></div>
+           <p class="text-sm md:text-lg font-light tracking-widest max-w-2xl mx-auto mb-12 text-gray-300">
+               L'armonia perfetta tra l'intelligenza artificiale d'avanguardia e l'eccellenza della consulenza umana firmata OAM.
+           </p>
+           <div class="flex flex-col md:flex-row gap-6 justify-center">
+               <a href="#storia" class="bg-white text-black px-12 py-4 rounded-full font-bold uppercase text-[10px] tracking-widest hover:bg-[#2a8c6d] hover:text-white transition duration-500">Esplora la Visione</a>
+           </div>
+       </div>
+      
+       <!-- Scroll indicator -->
+       <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-30">
+           <svg width="20" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1">
+               <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
+           </svg>
+       </div>
+   </section>
+
+
+   <!-- La Nostra Storia -->
+   <section id="storia" class="py-32 bg-black relative">
+       <div class="container mx-auto px-6 md:px-24">
+           <div class="grid lg:grid-cols-2 gap-24 items-center">
+               <div data-aos="fade-right">
+                   <span class="text-[#2a8c6d] text-xs uppercase tracking-[0.4em] mb-4 block">L'Origine</span>
+                   <h2 class="text-5xl md:text-6xl mb-10 font-luxury italic text-white">Domenico Ferraro & Alberto Romani</h2>
+                   <div class="space-y-8 text-gray-400 font-light leading-relaxed text-lg border-l border-white/10 pl-8">
+                       <p>
+                           PrestiFly non è solo un marchio, è il risultato dell'incontro tra due menti visionarie. <strong>Ferraro Domenico</strong> e <strong>Romani Alberto</strong>, consulenti d'élite iscritti all'OAM, hanno ridefinito i confini del credito.
+                       </p>
+                       <p>
+                           Analizzando la complessità del mercato, hanno deciso di infrangere gli schemi tradizionali investendo in <strong>potenti sistemi di Intelligenza Artificiale</strong> per la generazione interna di leads.
+                       </p>
+                       <p class="text-white">
+                           Oggi PrestiFly è il ponte d'oro che semplifica l'incontro tra le ambizioni dei clienti e la complessità burocratica delle istituzioni finanziarie.
+                       </p>
+                   </div>
+               </div>
+               <div class="relative" data-aos="zoom-in">
+                   <div class="absolute -inset-4 border border-[#2a8c6d]/30 rounded-2xl rotate-3"></div>
+                   <div class="relative overflow-hidden rounded-xl bg-neutral-900 aspect-[4/5] shadow-2xl group">
+                       <div class="absolute inset-0 bg-brand-gradient opacity-60 group-hover:scale-110 transition duration-1000"></div>
+                       <div class="absolute inset-0 flex flex-col items-center justify-center p-12 text-center">
+                           <svg width="80" height="80" viewBox="0 0 100 100" class="mb-8 opacity-40">
+                               <path d="M20 50 L50 20 L80 50 L50 80 Z" stroke="white" fill="none" stroke-width="1" />
+                           </svg>
+                           <h3 class="font-luxury text-3xl italic mb-4">Leadership Visionaria</h3>
+                           <p class="text-[10px] tracking-[0.3em] uppercase opacity-60">Consulenza Certificata OAM</p>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+
+   <!-- Innovazione IA -->
+   <section id="innovazione" class="py-32 bg-[#06211a]/30">
+       <div class="container mx-auto px-6 text-center">
+           <div data-aos="fade-up">
+               <h2 class="text-4xl md:text-6xl mb-24 font-luxury">Potenza <span class="italic text-[#2a8c6d]">Tecnologica</span></h2>
+           </div>
+           <div class="grid md:grid-cols-3 gap-10">
+               <div class="p-12 glass-luxury rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+                   <div class="mb-8 inline-block p-4 rounded-full bg-white/5 text-[#2a8c6d]">
+                       <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                       </svg>
+                   </div>
+                   <h3 class="text-2xl font-luxury mb-4">AI Lead Sourcing</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed">Algoritmi predittivi che analizzano il mercato per offrire solo le soluzioni più competitive.</p>
+               </div>
+               <div class="p-12 glass-luxury rounded-3xl" data-aos="fade-up" data-aos-delay="200">
+                   <div class="mb-8 inline-block p-4 rounded-full bg-white/5 text-[#2a8c6d]">
+                       <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                       </svg>
+                   </div>
+                   <h3 class="text-2xl font-luxury mb-4">Zero Attese</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed">Velocizziamo l'istruttoria grazie a processi digitali ottimizzati che bypassano le inefficienze.</p>
+               </div>
+               <div class="p-12 glass-luxury rounded-3xl" data-aos="fade-up" data-aos-delay="300">
+                   <div class="mb-8 inline-block p-4 rounded-full bg-white/5 text-[#2a8c6d]">
+                       <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04 inter-link" />
+                       </svg>
+                   </div>
+                   <h3 class="text-2xl font-luxury mb-4">Prestigio OAM</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed">Ogni operazione è garantita dalla massima trasparenza e legalità istituzionale.</p>
+               </div>
+           </div>
+       </div>
+   </section>
+
+
+   <!-- Sezione Contatti Rinnovata -->
+   <section id="contatti" class="py-32 bg-black overflow-hidden">
+       <div class="container mx-auto px-6 md:px-12 relative">
+           <div class="text-center mb-24" data-aos="fade-down">
+               <h2 class="text-5xl font-luxury mb-4 italic">Connessioni <span class="text-[#2a8c6d]">Dirette</span></h2>
+               <p class="text-[10px] uppercase tracking-[0.6em] text-gray-500">I nostri uffici al tuo servizio</p>
+           </div>
+          
+           <div class="grid lg:grid-cols-3 gap-8">
+              
+               <!-- Card 1 -->
+               <div class="group relative" data-aos="fade-up" data-aos-delay="100">
+                   <div class="absolute inset-0 bg-[#2a8c6d] rounded-3xl blur opacity-0 group-hover:opacity-10 transition duration-500"></div>
+                   <div class="relative glass-luxury p-10 rounded-3xl flex flex-col h-full border-white/5">
+                       <span class="text-[9px] tracking-widest text-gray-500 uppercase mb-8">Reparto 01</span>
+                       <h3 class="text-3xl font-luxury mb-6 italic">Assistenza Clienti</h3>
+                       <div class="mt-auto space-y-6">
+                           <a href="mailto:amministratore.finance@gmail.com" class="flex items-center gap-4 text-sm hover:text-[#2a8c6d] transition-all">
+                               <span class="p-2 bg-white/5 rounded-lg font-mono">@</span>
+                               amministratore.finance@gmail.com
+                           </a>
+                           <a href="tel:+393791903189" class="flex items-center gap-4 text-lg font-semibold hover:text-[#2a8c6d] transition-all">
+                               <span class="p-2 bg-white/5 rounded-lg">
+                                   <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27c1.12.45 2.33.69 3.58.69a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.24 2.46.69 3.57a1 1 0 01-.27 1.11l-2.2 2.2z"/></svg>
+                               </span>
+                               379 1903189
+                           </a>
+                       </div>
+                   </div>
+               </div>
+
+
+               <!-- Card 2 -->
+               <div class="group relative" data-aos="fade-up" data-aos-delay="200">
+                   <div class="absolute inset-0 bg-[#2a8c6d] rounded-3xl blur opacity-0 group-hover:opacity-10 transition duration-500"></div>
+                   <div class="relative glass-luxury p-10 rounded-3xl flex flex-col h-full border-white/5">
+                       <span class="text-[9px] tracking-widest text-gray-500 uppercase mb-8">Reparto 02</span>
+                       <h3 class="text-3xl font-luxury mb-6 italic">Ufficio Reclami</h3>
+                       <div class="mt-auto space-y-6">
+                           <a href="mailto:direzioneamministrativa.agenzie@gmail.com" class="flex items-center gap-4 text-sm hover:text-[#2a8c6d] transition-all">
+                               <span class="p-2 bg-white/5 rounded-lg font-mono">@</span>
+                               direzioneamministrativa.agenzie@gmail.com
+                           </a>
+                           <a href="tel:+393514211796" class="flex items-center gap-4 text-lg font-semibold hover:text-[#2a8c6d] transition-all">
+                               <span class="p-2 bg-white/5 rounded-lg">
+                                   <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27c1.12.45 2.33.69 3.58.69a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.24 2.46.69 3.57a1 1 0 01-.27 1.11l-2.2 2.2z"/></svg>
+                               </span>
+                               351 4211796
+                           </a>
+                       </div>
+                   </div>
+               </div>
+
+
+               <!-- Card 3 -->
+               <div class="group relative" data-aos="fade-up" data-aos-delay="300">
+                   <div class="absolute inset-0 bg-[#2a8c6d] rounded-3xl blur opacity-0 group-hover:opacity-10 transition duration-500"></div>
+                   <div class="relative glass-luxury p-10 rounded-3xl flex flex-col h-full border-white/5">
+                       <span class="text-[9px] tracking-widest text-gray-500 uppercase mb-8">Reparto 03</span>
+                       <h3 class="text-3xl font-luxury mb-6 italic">Ufficio Contratti</h3>
+                       <div class="mt-auto space-y-6">
+                           <a href="mailto:ufficiocontratti.ag@gmail.com" class="flex items-center gap-4 text-sm hover:text-[#2a8c6d] transition-all">
+                               <span class="p-2 bg-white/5 rounded-lg font-mono">@</span>
+                               ufficiocontratti.ag@gmail.com
+                           </a>
+                           <a href="tel:+393773678039" class="flex items-center gap-4 text-lg font-semibold hover:text-[#2a8c6d] transition-all">
+                               <span class="p-2 bg-white/5 rounded-lg">
+                                   <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27c1.12.45 2.33.69 3.58.69a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.24 2.46.69 3.57a1 1 0 01-.27 1.11l-2.2 2.2z"/></svg>
+                               </span>
+                               377 3678039
+                           </a>
+                       </div>
+                   </div>
+               </div>
+
+
+           </div>
+       </div>
+   </section>
+
+
+   <!-- Footer -->
+   <footer class="bg-black pt-24 pb-12 border-t border-white/5">
+       <div class="container mx-auto px-6 md:px-12">
+           <div class="grid lg:grid-cols-4 gap-16 mb-24">
+               <div class="lg:col-span-2">
+                   <div class="text-4xl font-luxury mb-8"><span class="text-[#2a8c6d]">P</span>restiFly</div>
+                   <p class="text-gray-500 font-light max-w-md text-sm leading-relaxed tracking-wider">
+                       Partner strategico nell'intermediazione creditizia d'eccellenza. Unendo visione imprenditoriale e tecnologia, definiamo i nuovi standard del settore.
+                   </p>
+               </div>
+               <div>
+                   <h5 class="text-xs uppercase tracking-[0.3em] mb-6 text-white font-bold">Esplora</h5>
+                   <ul class="text-gray-500 text-[11px] space-y-3 uppercase tracking-widest">
+                       <li><a href="#storia" class="hover:text-white transition">La Visione</a></li>
+                       <li><a href="#innovazione" class="hover:text-white transition">Sistemi IA</a></li>
+                       <li><a href="#contatti" class="hover:text-white transition">Assistenza</a></li>
+                   </ul>
+               </div>
+               <div>
+                   <h5 class="text-xs uppercase tracking-[0.3em] mb-6 text-white font-bold">Riservatezza</h5>
+                   <ul class="text-gray-500 text-[11px] space-y-3 uppercase tracking-widest">
+                       <li><a href="#" class="hover:text-white transition">Note Legali</a></li>
+                       <li><a href="#" class="hover:text-white transition">Privacy & Cookies</a></li>
+                       <li><a href="#" class="hover:text-white transition">OAM Compliance</a></li>
+                   </ul>
+               </div>
+           </div>
+
+
+           <div class="pt-12 border-t border-white/5">
+               <div class="bg-neutral-950 p-10 rounded-3xl border border-white/5 text-[11px] leading-[1.8] text-gray-500 text-justify">
+                   <p>
+                       <strong>Affida Srl OAM M325 PrestiFly</strong> – “PrestiFly” è un marchio commerciale registrato di proprietà di Alberto Romani e Ferraro Domenico collaboratori di mediatore creditizio di Affida Srl società di mediazione creditizia, C.F. e P.iva 06514480729, iscritta al numero M325 all'albo OAM - Organismo per la gestione degli Elenchi degli Agenti in attività finanziaria e dei Mediatori creditizi – Ferraro Domenico e Romani Alberto provvedono a procacciare e mettere in contatto la clientela interessata con le banche e/o gli Istituti eroganti, per la concessione di prestiti finanziari. I relativi contratti di finanziamento si perfezioneranno solo ed esclusivamente previo il consenso ed accettazione espresso dai succitati Istituti di credito ai quali resta riservata in via esclusiva la valutazione del merito creditizio delle operazioni finanziarie proposte e la loro successiva approvazione. Ferraro Domenico e Romani Alberto pertanto non garantiscono l’effettiva erogazione del finanziamento richiesto.
+                   </p>
+               </div>
+               <div class="text-center mt-12">
+                   <p class="text-gray-700 text-[9px] uppercase tracking-[0.5em]">
+                       &copy; 2024 PrestiFly. Crafted for Excellence.
+                   </p>
+               </div>
+           </div>
+       </div>
+   </footer>
+
+
+   <script>
+       // Init AOS
+       AOS.init({
+           duration: 1000,
+           once: true,
+           offset: 100
+       });
+
+
+       // Loader Removal
+       window.addEventListener('load', () => {
+           const loader = document.getElementById('loader');
+           setTimeout(() => {
+               loader.style.opacity = '0';
+               setTimeout(() => loader.style.display = 'none', 1000);
+           }, 1000);
+       });
+
+
+       // Navbar Scroll Effect
+       window.addEventListener('scroll', () => {
+           const nav = document.getElementById('navbar');
+           if (window.scrollY > 50) {
+               nav.classList.add('nav-scrolled');
+           } else {
+               nav.classList.remove('nav-scrolled');
+           }
+       });
+
+
+       // Smooth Scroll handling
+       document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+           anchor.addEventListener('click', function (e) {
+               e.preventDefault();
+               document.querySelector(this.getAttribute('href')).scrollIntoView({
+                   behavior: 'smooth'
+               });
+           });
+       });
+   </script>
+</body>
+</html>
